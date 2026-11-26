@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- Titre : 3 à 120 caractères -->
+  <xs:simpleType name="TitreType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="3"/>
+      <xs:maxLength value="120"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Catégories autorisées -->
+  <xs:simpleType name="CategorieType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Technologie"/>
+      <xs:enumeration value="Études"/>
+      <xs:enumeration value="Vie quotidienne"/>
+      <xs:enumeration value="Actualités"/>
+      <xs:enumeration value="Autre"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Un tag : 2 à 20 caractères -->
+  <xs:simpleType name="TagType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Élément racine : article -->
+  <xs:element name="article">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="title" type="TitreType"/>
+        <xs:element name="content" type="xs:string"/>
+        <xs:element name="category" type="CategorieType" minOccurs="0"/>
+        <xs:element name="tags" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="tag" type="TagType" minOccurs="0" maxOccurs="5"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="author" type="xs:string"/>
+        <xs:element name="createdAt" type="xs:dateTime"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Élément racine : user (sans mot de passe : il n'est jamais exporté) -->
+  <xs:element name="user">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="username" type="xs:string"/>
+        <xs:element name="email" type="xs:string"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

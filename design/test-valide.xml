@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article id="1">
+  <title>Article importé</title>
+  <content>Contenu venant d'un fichier XML.</content>
+  <category>Études</category>
+  <tags>
+    <tag>xml</tag>
+    <tag>import</tag>
+  </tags>
+  <author>quelquun</author>
+  <createdAt>2026-11-25T10:00:00.000Z</createdAt>
+</article>
